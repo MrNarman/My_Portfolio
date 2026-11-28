@@ -6,6 +6,7 @@ export const site = {
   handle: "MrNarman",
   location: "Busia, Kenya",
   email: "godricknarman21@gmail.com",
+  cv: "/cv/Godrick-Narman-Mwani-CV.pdf",
 
   intro:
     "Computer Technology graduate building software engineering fundamentals in Go, with a path towards backend and machine learning engineering.",
