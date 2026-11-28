@@ -1,24 +1,15 @@
 ---
-import "../styles/global.css";
-const siteName = "MrNarman";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{siteName}</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <main id="main" class="container">
-      <h1>{siteName}</h1>
-      <p>Portfolio rebuild in progress.</p>
-      <h2>A section heading</h2>
-      <p>
-        This paragraph tests line length, spacing and the link style. Visit my
-        <a href="https://github.com/MrNarman">GitHub profile</a> to see what I am working on.
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <div class="container">
+    <h1>MrNarman</h1>
+    <p>Portfolio rebuild in progress.</p>
+    <h2>A section heading</h2>
+    <p>
+      This page now uses the shared layout. Visit my
+      <a href="https://github.com/MrNarman">GitHub profile</a> to see what I am working on.
+    </p>
+  </div>
+</BaseLayout>

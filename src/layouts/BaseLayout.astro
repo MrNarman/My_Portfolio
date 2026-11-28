@@ -1,0 +1,42 @@
+---
+// src/layouts/BaseLayout.astro
+// The shared shell for every page. Pages pass in a title and description,
+// and their own content fills the <slot /> below.
+import "../styles/global.css";
+
+const {
+  title = "MrNarman · Godrick Narman Mwani",
+  description = "Godrick Narman Mwani (MrNarman): Computer Technology graduate building software engineering fundamentals in Go, heading towards backend and machine learning engineering.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Runs immediately, before the page is drawn, so a saved light-mode
+         choice applies with no flash of dark. is:inline stops Astro from
+         bundling it, which would delay it until after the first paint. -->
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {
+        /* storage unavailable: stay on the dark default */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
