@@ -1,0 +1,86 @@
+---
+// src/pages/work/laser-intrusion-detection.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SignalPath from "../../components/SignalPath.astro";
+import { projects } from "../../data/projects.js";
+
+const project = projects.find((p) => p.slug === "laser-intrusion-detection");
+
+// Stops the build with a clear message if the slug in projects.js ever changes.
+if (!project) {
+  throw new Error('No project with slug "laser-intrusion-detection" in src/data/projects.js');
+}
+
+const details = project.details ?? [];
+---
+
+<BaseLayout title={`${project.title} · MrNarman`} description={project.summary}>
+  <div class="container page">
+    <p><a href="/#work">Back to selected work</a></p>
+    <h1>{project.title}</h1>
+    <p class="status">{project.status}</p>
+    <p>{project.summary}</p>
+
+    <h2>Signal path</h2>
+    <SignalPath />
+
+    <h2>Details</h2>
+    <dl>
+      {
+        details.map((item) => (
+          <>
+            <dt>{item.label}</dt>
+            <dd>{item.text}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: var(--space-7);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    margin: var(--space-5) 0 var(--space-2);
+  }
+
+  h2 {
+    margin-top: var(--space-7);
+  }
+
+  .status {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-3) var(--space-5);
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 620px) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+
+    dd {
+      margin-bottom: var(--space-4);
+    }
+  }
+</style>
