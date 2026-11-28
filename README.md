@@ -1,21 +1,46 @@
-# Godrick Narman | Personal Website
+# Astro Starter Kit: Basics
 
-Welcome to my personal portfolio website! 🌐  
-This site is designed to showcase my professional journey and provide easy access to my contact information, as well as a glimpse of my passion for technology and innovation.
+```sh
+npm create astro@latest -- --template basics
+```
 
-## 🔧 Features
-- Clean and modern layout with a responsive design for various screen sizes
-- Stylish gradient background that adds a touch of elegance
-- Direct links to connect with me on LinkedIn
-- Built using HTML and CSS for a fast and lightweight experience
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-## 🧠 Future Improvements
-- Add sections for projects, skills, and contact information
-- Enhance mobile optimization for better user experience
-- Deploy on Netlify for seamless hosting and continuous updates
+## 🚀 Project Structure
 
-## 📌 About Me
-I’m Godrick Narman, a passionate tech enthusiast with a focus on AI, Machine Learning, and innovative problem-solving. Through Kratheon, I aim to create lasting impact by building cutting-edge technologies.
+Inside of your Astro project, you'll see the following folders and files:
 
-## 💬 Connect With Me
-- [LinkedIn Profile](https://www.linkedin.com/in/godrick-mwani-856415262/)
+```text
+/
+├── public/
+│   └── favicon.svg
+├── src
+│   ├── assets
+│   │   └── astro.svg
+│   ├── components
+│   │   └── Welcome.astro
+│   ├── layouts
+│   │   └── Layout.astro
+│   └── pages
+│       └── index.astro
+└── package.json
+```
+
+To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
