@@ -1,0 +1,26 @@
+---
+// src/components/Footer.astro
+import { site } from "../data/site.js";
+
+// Evaluated at build time, so the year updates whenever the site is rebuilt.
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-9);
+    padding-block: var(--space-7);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

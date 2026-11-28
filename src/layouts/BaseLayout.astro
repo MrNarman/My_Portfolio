@@ -3,6 +3,8 @@
 // The shared shell for every page. Pages pass in a title and description,
 // and their own content fills the <slot /> below.
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 const {
   title = "MrNarman · Godrick Narman Mwani",
@@ -35,8 +37,10 @@ const {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
     <main id="main">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

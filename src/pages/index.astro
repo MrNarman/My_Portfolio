@@ -1,15 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site.js";
 ---
 
 <BaseLayout>
   <div class="container">
-    <h1>MrNarman</h1>
+    <h1>{site.handle}</h1>
     <p>Portfolio rebuild in progress.</p>
-    <h2>A section heading</h2>
-    <p>
-      This page now uses the shared layout. Visit my
-      <a href="https://github.com/MrNarman">GitHub profile</a> to see what I am working on.
-    </p>
   </div>
 </BaseLayout>
