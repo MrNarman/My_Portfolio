@@ -14,7 +14,12 @@ import Footer from "../components/Footer.astro";
 const {
   title = "MrNarman · Godrick Narman Mwani",
   description = "Godrick Narman Mwani (MrNarman): Computer Technology graduate building software engineering fundamentals in Go, heading towards backend and machine learning engineering.",
+  image = "/og-image.png",
 } = Astro.props;
+
+// Astro.site comes from astro.config.mjs
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -24,7 +29,21 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#090c12" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MrNarman" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Runs immediately, before the page is drawn, so a saved light-mode
          choice applies with no flash of dark. is:inline stops Astro from
