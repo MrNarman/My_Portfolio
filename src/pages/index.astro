@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../data/site.js";
+import Hero from "../sections/Hero.astro";
+import About from "../sections/About.astro";
 ---
 
 <BaseLayout>
-  <div class="container">
-    <h1>{site.handle}</h1>
-    <p>Portfolio rebuild in progress.</p>
-  </div>
+  <Hero />
+  <About />
 </BaseLayout>

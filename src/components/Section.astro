@@ -1,0 +1,18 @@
+---
+// src/components/Section.astro
+// Wrapper for every homepage section: anchor id, heading, spacing.
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="section" aria-labelledby={title ? `${id}-title` : undefined}>
+  <div class="container">
+    {title && <h2 id={`${id}-title`}>{title}</h2>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-top: var(--space-8);
+  }
+</style>

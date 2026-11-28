@@ -118,3 +118,20 @@ img {
 .skip-link:hover {
   color: var(--color-on-accent);
 }
+
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.button:hover {
+  color: var(--color-on-accent);
+  filter: brightness(1.1);
+}

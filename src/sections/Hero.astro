@@ -1,0 +1,50 @@
+---
+// src/sections/Hero.astro
+import { site } from "../data/site.js";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <h1 id="hero-title">{site.name}</h1>
+    <p class="lead">{site.intro}</p>
+    <p class="now">{site.currently}</p>
+    <div class="actions">
+      <a class="button" href="#work">Selected work</a>
+      <a href={site.links.github}>GitHub</a>
+      <a href={site.links.linkedin}>LinkedIn</a>
+      <a href={`mailto:${site.email}`}>Email</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: var(--space-9);
+  }
+
+  .lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    line-height: 1.45;
+    max-width: 34ch;
+    margin: var(--space-5) 0 var(--space-4);
+  }
+
+  .now {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  @media (max-width: 620px) {
+    .hero {
+      padding-top: var(--space-7);
+    }
+  }
+</style>

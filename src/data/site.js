@@ -7,14 +7,18 @@ export const site = {
   location: "Busia, Kenya",
   email: "godricknarman21@gmail.com",
 
+  intro:
+    "Computer Technology graduate building software engineering fundamentals in Go, with a path towards backend and machine learning engineering.",
+  currently:
+    "Zone01 Kisumu: Piscine completed, progressing towards Cohort 3. Based in Busia, Kenya.",
+
   links: {
     github: "https://github.com/MrNarman",
     linkedin: "https://www.linkedin.com/in/godrick-mwani/",
     instagram: "https://www.instagram.com/_toshkee.arts/",
   },
 
-  // Navigation items, in display order. href "/#work" means
-  // "the #work section of the homepage", so it also works from other pages.
+  // Navigation items, in display order.
   nav: [
     { label: "Work", href: "/#work" },
     { label: "About", href: "/#about" },

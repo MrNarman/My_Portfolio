@@ -1,0 +1,9 @@
+---
+// src/sections/About.astro
+import Section from "../components/Section.astro";
+import { about } from "../data/about.js";
+---
+
+<Section id="about" title="About">
+  {about.map((paragraph) => <p>{paragraph}</p>)}
+</Section>
