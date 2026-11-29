@@ -1,0 +1,26 @@
+---
+// src/sections/Contact.astro
+import Section from "../components/Section.astro";
+import { site } from "../data/site.js";
+---
+
+<Section id="contact" title="Contact">
+  <p>
+    Open to entry-level software engineering and junior developer roles, and to conversations about
+    backend and machine learning work.
+  </p>
+  <div class="actions">
+    <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href={site.cv} target="_blank" rel="noopener noreferrer">CV</a>
+  </div>
+</Section>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+</style>

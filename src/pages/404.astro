@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found · MrNarman" description="This page does not exist.">
+  <div class="container missing">
+    <h1>Page not found</h1>
+    <p>That address doesn’t lead anywhere. <a href="/">Back to the homepage</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .missing {
+    padding-top: var(--space-8);
+  }
+</style>

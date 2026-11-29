@@ -1,0 +1,50 @@
+---
+// src/components/ProjectEntry.astro
+const { project } = Astro.props;
+---
+
+<article class="entry">
+  <div class="head">
+    <h3>{project.title}</h3>
+    <p class="status">{project.status}</p>
+  </div>
+  <div class="body">
+    <p>{project.summary}</p>
+    <p class="links">
+      {project.caseStudy && <a href={`/work/${project.slug}/`}>Read the case study</a>}
+      {project.repo && <a href={project.repo} target="_blank" rel="noopener noreferrer">See the repository on GitHub</a>}
+    </p>
+  </div>
+</article>
+
+<style>
+  .entry {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .status {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin: var(--space-1) 0 var(--space-4);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+      column-gap: var(--space-8);
+    }
+
+    .status {
+      margin-bottom: 0;
+    }
+  }
+</style>

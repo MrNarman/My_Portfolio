@@ -1,0 +1,78 @@
+/* src/styles/tokens.css
+   The design system: every colour, font, size and spacing value lives here.
+   Other files read these values with var(--name). Change the look in this file only. */
+
+/* ---------- Dark theme (default) ---------- */
+:root {
+  color-scheme: dark; /* tells the browser to use dark form controls and scrollbars */
+
+  /* Colours are named by ROLE (what they are for), not by appearance */
+  --color-bg: #090c12;
+  --color-surface: #0f141c;
+  --color-line: #1e2632;
+  --color-text: #e7eaf0;
+  --color-text-muted: #8892a3;
+  --color-accent: #5b8cff;
+  --color-on-accent: #06101f; /* text placed on top of an accent-coloured button */
+
+  /* The Beyond the Code band: neutral greys only, no blue */
+  --color-graphite-bg: #101010;
+  --color-graphite-line: #2a2a2a;
+  --color-graphite-text: #d8d8d8;
+  --color-graphite-muted: #8c8c8c;
+
+  /* Typography */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem; /* 17px at default browser settings */
+  --text-lg: 1.25rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.9rem;
+  --text-hero: clamp(2.5rem, 8vw, 5rem); /* scales with screen width */
+
+  --leading-tight: 1.12;
+  --leading-body: 1.65;
+
+  /* Spacing scale (rem, so it respects the visitor's font-size setting) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 5.5rem;
+
+  /* Layout */
+  --content-width: 1100px;
+  --measure: 62ch; /* paragraphs keep this reading width */
+  --gutter: clamp(1.5rem, 4vw, 3rem); /* side margins grow slightly on wide screens */
+
+  /* Shape and motion */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --duration: 0.2s;
+}
+
+/* ---------- Light theme ---------- */
+/* Only the colours change. Everything else is inherited from :root above. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f1f3f6;
+  --color-surface: #e7eaef;
+  --color-line: #cdd3dc;
+  --color-text: #0f141c;
+  --color-text-muted: #525b6b;
+  --color-accent: #1d4ed8;
+  --color-on-accent: #ffffff;
+
+  --color-graphite-bg: #e3e3e3;
+  --color-graphite-line: #c4c4c4;
+  --color-graphite-text: #1a1a1a;
+  --color-graphite-muted: #555555;
+}

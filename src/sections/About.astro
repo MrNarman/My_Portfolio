@@ -1,0 +1,21 @@
+---
+// src/sections/About.astro
+import Section from "../components/Section.astro";
+import { about } from "../data/about.js";
+---
+
+<Section id="about" title="About">
+  <div class="cols">
+    {about.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</Section>
+
+<style>
+  @media (min-width: 900px) {
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-8);
+    }
+  }
+</style>

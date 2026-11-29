@@ -1,0 +1,10 @@
+---
+// src/sections/Work.astro
+import Section from "../components/Section.astro";
+import ProjectEntry from "../components/ProjectEntry.astro";
+import { projects } from "../data/projects.js";
+---
+
+<Section id="work" title="Selected work">
+  {projects.map((project) => <ProjectEntry project={project} />)}
+</Section>

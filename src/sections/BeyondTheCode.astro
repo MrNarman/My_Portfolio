@@ -1,0 +1,116 @@
+---
+// src/sections/BeyondTheCode.astro
+// A full-width band using the neutral graphite tokens: no blue accent here.
+import { Image } from "astro:assets";
+import { art } from "../data/art.js";
+import { site } from "../data/site.js";
+---
+
+<section id="beyond" class="band" aria-labelledby="beyond-title">
+  <div class="container layout">
+    <div class="text">
+      <h2 id="beyond-title">Beyond the Code</h2>
+      <p>
+        I draw portraits in graphite, a slow, hands-on craft I enjoy alongside engineering. A small
+        selection is shown here.
+      </p>
+    </div>
+    <div class="portraits">
+      {
+        art.map((piece) => (
+          <figure>
+            <Image src={piece.src} alt={piece.alt} width={560} />
+            <figcaption>{piece.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="more">
+      <p><a href={site.links.instagram} target="_blank" rel="noopener noreferrer">@_toshkee.arts on Instagram</a></p>
+      <p class="also">Also: chess, reading and poetry.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    margin-top: var(--space-9);
+    padding-block: var(--space-8);
+    background: var(--color-graphite-bg);
+    color: var(--color-graphite-text);
+    border-block: 1px solid var(--color-graphite-line);
+  }
+
+  .band a:hover {
+    color: var(--color-graphite-text);
+    opacity: 0.8;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "text"
+      "portraits"
+      "more";
+  }
+
+  .text {
+    grid-area: text;
+  }
+
+  .portraits {
+    grid-area: portraits;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+    margin: var(--space-6) 0 var(--space-5);
+  }
+
+  .more {
+    grid-area: more;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-graphite-line);
+    filter: grayscale(1);
+  }
+
+  figcaption,
+  .also {
+    color: var(--color-graphite-muted);
+    font-size: 0.88rem;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 560px) {
+    .portraits {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr 1.5fr;
+      grid-template-areas:
+        "text portraits"
+        "more portraits";
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+
+    .portraits {
+      margin: 0;
+    }
+  }
+</style>
