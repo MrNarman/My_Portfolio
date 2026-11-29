@@ -7,9 +7,29 @@ import Skills from "../sections/Skills.astro";
 import Path from "../sections/Path.astro";
 import BeyondTheCode from "../sections/BeyondTheCode.astro";
 import Contact from "../sections/Contact.astro";
+import { site } from "../data/site.js";
+
+// Tells search engines this page is about a person, and lists their profiles.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: [site.handle, "Godrick Narman"],
+  url: "https://mrnarman.netlify.app/",
+  description: site.intro,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Maseno University" },
+  address: { "@type": "PostalAddress", addressLocality: "Busia", addressCountry: "KE" },
+  sameAs: [
+    site.links.github,
+    site.links.linkedin,
+    site.links.instagram,
+    "https://x.com/MrNarman",
+  ],
+};
 ---
 
 <BaseLayout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <Hero />
   <Work />
   <About />
