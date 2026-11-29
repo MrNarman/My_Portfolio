@@ -11,7 +11,7 @@ export const site = {
   intro:
     "Computer Technology graduate building software engineering fundamentals in Go, with a path towards backend and machine learning engineering.",
   currently:
-    "Zone01 Kisumu: Piscine completed, progressing towards Cohort 3. Based in Busia, Kenya.",
+    "Recent work: a laser-based intrusion detection system on two microcontrollers, and a command-line order tracker in Python.",
 
   links: {
     github: "https://github.com/MrNarman",

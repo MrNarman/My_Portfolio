@@ -4,23 +4,23 @@ import { site } from "../data/site.js";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container">
+  <div class="container layout">
     <h1 id="hero-title">{site.name}</h1>
     <p class="lead">{site.intro}</p>
     <p class="now">{site.currently}</p>
     <div class="actions">
       <a class="button" href="#work">Selected work</a>
-      <a href={site.links.github}>GitHub</a>
-      <a href={site.links.linkedin}>LinkedIn</a>
+      <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href={`mailto:${site.email}`}>Email</a>
-            <a href={site.cv}>CV</a>
+      <a href={site.cv} target="_blank" rel="noopener noreferrer">CV</a>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: var(--space-9);
+    padding-top: var(--space-7);
   }
 
   .lead {
@@ -33,7 +33,7 @@ import { site } from "../data/site.js";
 
   .now {
     color: var(--color-text-muted);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
   }
 
   .actions {
@@ -43,9 +43,44 @@ import { site } from "../data/site.js";
     gap: var(--space-3) var(--space-5);
   }
 
-  @media (max-width: 620px) {
+  @media (min-width: 620px) {
     .hero {
-      padding-top: var(--space-7);
+      padding-top: var(--space-9);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+
+    h1 {
+      grid-column: 1 / -1;
+    }
+
+    .lead {
+      grid-column: 1;
+      font-size: 1.75rem;
+      max-width: 34ch;
+      margin: var(--space-5) 0 0;
+    }
+
+    /* The status line becomes a quiet aside, level with the lead sentence */
+    .now {
+      grid-column: 2;
+      align-self: stretch;
+      max-width: 32ch;
+      margin: var(--space-5) 0 0;
+      padding-left: var(--space-5);
+      border-left: 1px solid var(--color-line);
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      margin-top: var(--space-6);
     }
   }
 </style>

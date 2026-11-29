@@ -31,7 +31,7 @@
   --text-lg: 1.25rem;
   --text-xl: 1.4rem;
   --text-2xl: 1.9rem;
-  --text-hero: clamp(2.5rem, 8vw, 4.4rem); /* scales with screen width */
+  --text-hero: clamp(2.5rem, 8vw, 5rem); /* scales with screen width */
 
   --leading-tight: 1.12;
   --leading-body: 1.65;
@@ -48,9 +48,9 @@
   --space-9: 5.5rem;
 
   /* Layout */
-  --content-width: 760px;
-  --measure: 62ch; /* comfortable maximum line length for paragraphs */
-  --gutter: 1.5rem;
+  --content-width: 1100px;
+  --measure: 62ch; /* paragraphs keep this reading width */
+  --gutter: clamp(1.5rem, 4vw, 3rem); /* side margins grow slightly on wide screens */
 
   /* Shape and motion */
   --radius-sm: 3px;

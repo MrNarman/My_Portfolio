@@ -5,5 +5,17 @@ import { about } from "../data/about.js";
 ---
 
 <Section id="about" title="About">
-  {about.map((paragraph) => <p>{paragraph}</p>)}
+  <div class="cols">
+    {about.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
 </Section>
+
+<style>
+  @media (min-width: 900px) {
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-8);
+    }
+  }
+</style>
